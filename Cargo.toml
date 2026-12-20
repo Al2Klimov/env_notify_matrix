@@ -1,0 +1,7 @@
+[package]
+name = "env_notify_matrix"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85.0" # Debian 13
+license = "AGPL-3.0-only"
+authors = ["Alexander A. Klimov <a@kli.mov>"]
