@@ -5,3 +5,7 @@ edition = "2024"
 rust-version = "1.85.0" # Debian 13
 license = "AGPL-3.0-only"
 authors = ["Alexander A. Klimov <a@kli.mov>"]
+
+[build-dependencies]
+bindgen = "0.73.2"
+pkg-config = "0.3.34"

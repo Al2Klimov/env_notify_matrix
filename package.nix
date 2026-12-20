@@ -1,4 +1,11 @@
-{ lib, rustPlatform }:
+{
+  lib,
+  rustPlatform,
+  pkg-config,
+  curl,
+  jansson,
+  libsodium,
+}:
 
 let
   cargoToml = builtins.fromTOML (builtins.readFile ./Cargo.toml);
@@ -14,6 +21,17 @@ rustPlatform.buildRustPackage {
   };
 
   cargoLock.lockFile = ./Cargo.lock;
+
+  nativeBuildInputs = [
+    pkg-config
+    rustPlatform.bindgenHook
+  ];
+
+  buildInputs = [
+    curl
+    jansson
+    libsodium
+  ];
 
   meta = {
     license = lib.licenses.agpl3Only;
