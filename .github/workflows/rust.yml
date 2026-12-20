@@ -7,12 +7,18 @@ on:
     paths:
       - .github/workflows/rust.yml
       - Cargo.*
+      - build.rs
+      - wrapper.h
       - src/**
+      - tests/**
   pull_request:
     paths:
       - .github/workflows/rust.yml
       - Cargo.*
+      - build.rs
+      - wrapper.h
       - src/**
+      - tests/**
   workflow_dispatch: { }
 
 env:
@@ -32,6 +38,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@v1
         with:
           toolchain: ${{ steps.rust-version.outputs.value }}
+
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libjansson-dev libsodium-dev libclang-dev pkg-config
+        shell: bash
 
       - run: cargo build --verbose
         shell: bash
