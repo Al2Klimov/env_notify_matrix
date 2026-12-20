@@ -1,0 +1,40 @@
+name: Rust
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - .github/workflows/rust.yml
+      - Cargo.*
+      - src/**
+  pull_request:
+    paths:
+      - .github/workflows/rust.yml
+      - Cargo.*
+      - src/**
+  workflow_dispatch: { }
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  Rust:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: rust-version
+        run: echo "value=$(grep '^rust-version' Cargo.toml | sed 's/.*"\([^"]*\)".*/\1/')" >> "$GITHUB_OUTPUT"
+        shell: bash
+
+      - uses: dtolnay/rust-toolchain@v1
+        with:
+          toolchain: ${{ steps.rust-version.outputs.value }}
+
+      - run: cargo build --verbose
+        shell: bash
+
+      - run: cargo test --verbose
+        shell: bash
