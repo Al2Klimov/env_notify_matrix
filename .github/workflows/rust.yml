@@ -26,7 +26,14 @@ env:
 
 jobs:
   Rust:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
 
     steps:
       - uses: actions/checkout@v7
@@ -39,7 +46,12 @@ jobs:
         with:
           toolchain: ${{ steps.rust-version.outputs.value }}
 
-      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libjansson-dev libsodium-dev libclang-dev pkg-config
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libjansson-dev libsodium-dev libclang-dev pkg-config
+        shell: bash
+
+      - if: runner.os == 'macOS'
+        run: brew install jansson libsodium pkg-config
         shell: bash
 
       - run: cargo build --verbose
